@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\Api\Internal;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Invoice;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderItem;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 
 class ToolController extends Controller
@@ -36,7 +37,7 @@ class ToolController extends Controller
         ]);
     }
 
-    public function vendorPriceHistory(Request $request, string $taxId): JsonReponse {
+    public function vendorPriceHistory(Request $request, string $taxId): JsonResponse {
         $sku = $request->query('sku');
 
         $history = PurchaseOrderItem::query()
