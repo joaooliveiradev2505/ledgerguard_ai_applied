@@ -39,4 +39,9 @@ return [
         'token' => env('INTERNAL_API_TOKEN'),
     ],
 
+    'ai_engine' => [
+        'url'           => env('AI_ENGINE_URL', 'http://127.0.0.1:8001'),
+        'hmac_secret'   => env('WEBHOOK_HMAC_SECRET')
+    ],
+
 ];

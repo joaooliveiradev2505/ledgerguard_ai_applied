@@ -1,9 +1,10 @@
 <?php
 
+use App\Http\Controllers\Api\Internal\ToolController;
+use App\Http\Controllers\Api\InvoiceController;
+use App\Http\Middleware\VerifyInternalToken;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\Internal\ToolController;
-use App\Http\Middleware\VerifyInternalToken;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -16,3 +17,5 @@ Route::prefix('internal')
         Route::get('/invoices/check-duplicate', [ToolController::class, 'checkDuplicateInvoice']);
         Route::get('/vendors/{taxId}/history', [ToolController::class, 'vendorPriceHistory']);
     });
+
+Route::post('/invoices', [InvoiceController::class, 'store']);
