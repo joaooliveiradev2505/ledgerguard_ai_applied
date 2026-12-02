@@ -2,11 +2,26 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
   pull_request:
     branches: [main]
 
 jobs:
+  erp-laravel-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/erp-api/laravel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, pdo, pdo_sqlite, dom, xml
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+
   ai-engine-tests:
     runs-on: ubuntu-latest
     defaults:
@@ -18,4 +33,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: pytest
+      - run: pytest -v
