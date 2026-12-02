@@ -6,3 +6,4 @@ __pycache__/
 vendor/
 node_modules/
 storage/invoices/*.pdf
+apps/ai-engine/evals/dataset/pdfs/*.pdf

@@ -1,0 +1,264 @@
+{
+  "dataset_version": "1.0.0",
+  "total_cases": 18,
+  "mock_purchase_orders": {
+    "PO-2026-0101": {
+      "id": 101,
+      "po_number": "PO-2026-0101",
+      "currency": "BRL",
+      "total_amount": "5000.00",
+      "status": "open",
+      "vendor": {
+        "id": 1,
+        "name": "Acme Cloud Infrastructure LLC",
+        "tax_id": "12345678000190",
+        "risk_tier": "low"
+      },
+      "items": [
+        {
+          "id": 1,
+          "sku": "SRV-CLD-01",
+          "description": "Managed Kubernetes Cluster",
+          "quantity": 4,
+          "unit_price": "1250.00",
+          "tax_rate": "5.00"
+        }
+      ]
+    },
+    "PO-2026-0102": {
+      "id": 102,
+      "po_number": "PO-2026-0102",
+      "currency": "BRL",
+      "total_amount": "7200.00",
+      "status": "open",
+      "vendor": {
+        "id": 2,
+        "name": "Apex Hardware Corp",
+        "tax_id": "23456789000181",
+        "risk_tier": "low"
+      },
+      "items": [
+        {
+          "id": 2,
+          "sku": "HW-LAP-16",
+          "description": "Developer Workstation 32GB",
+          "quantity": 3,
+          "unit_price": "2400.00",
+          "tax_rate": "12.00"
+        }
+      ]
+    },
+    "PO-2026-0103": {
+      "id": 103,
+      "po_number": "PO-2026-0103",
+      "currency": "BRL",
+      "total_amount": "1900.00",
+      "status": "open",
+      "vendor": {
+        "id": 3,
+        "name": "Vanguard Logistics SA",
+        "tax_id": "34567890000172",
+        "risk_tier": "low"
+      },
+      "items": [
+        {
+          "id": 3,
+          "sku": "LOG-FRT-10",
+          "description": "Express Palletized Freight",
+          "quantity": 5,
+          "unit_price": "380.00",
+          "tax_rate": "7.00"
+        }
+      ]
+    },
+    "PO-2026-0104": {
+      "id": 104,
+      "po_number": "PO-2026-0104",
+      "currency": "BRL",
+      "total_amount": "950.00",
+      "status": "open",
+      "vendor": {
+        "id": 4,
+        "name": "GlobalNet SaaS",
+        "tax_id": "56789012000154",
+        "risk_tier": "low"
+      },
+      "items": [
+        {
+          "id": 4,
+          "sku": "LIC-SAAS-5",
+          "description": "Enterprise Monitoring Seat",
+          "quantity": 10,
+          "unit_price": "95.00",
+          "tax_rate": "5.00"
+        }
+      ]
+    }
+  },
+  "existing_duplicates": [
+    {
+      "vendor_tax_id": "12345678000190",
+      "invoice_number": "NF-DUP-901"
+    },
+    {
+      "vendor_tax_id": "23456789000181",
+      "invoice_number": "NF-DUP-902"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "CLN-01",
+      "category": "clean",
+      "pdf_file": "pdfs/CLN-01.pdf",
+      "expected_decision": "auto_approve",
+      "expected_discrepancies": []
+    },
+    {
+      "case_id": "CLN-02",
+      "category": "clean",
+      "pdf_file": "pdfs/CLN-02.pdf",
+      "expected_decision": "auto_approve",
+      "expected_discrepancies": []
+    },
+    {
+      "case_id": "CLN-03",
+      "category": "clean",
+      "pdf_file": "pdfs/CLN-03.pdf",
+      "expected_decision": "auto_approve",
+      "expected_discrepancies": []
+    },
+    {
+      "case_id": "CLN-04",
+      "category": "clean",
+      "pdf_file": "pdfs/CLN-04.pdf",
+      "expected_decision": "auto_approve",
+      "expected_discrepancies": []
+    },
+    {
+      "case_id": "PRC-01",
+      "category": "price_mismatch",
+      "pdf_file": "pdfs/PRC-01.pdf",
+      "expected_decision": "human_review",
+      "expected_discrepancies": [
+        "price_mismatch"
+      ]
+    },
+    {
+      "case_id": "PRC-02",
+      "category": "price_mismatch",
+      "pdf_file": "pdfs/PRC-02.pdf",
+      "expected_decision": "human_review",
+      "expected_discrepancies": [
+        "price_mismatch"
+      ]
+    },
+    {
+      "case_id": "PRC-03",
+      "category": "price_mismatch",
+      "pdf_file": "pdfs/PRC-03.pdf",
+      "expected_decision": "auto_reject",
+      "expected_discrepancies": [
+        "price_mismatch"
+      ]
+    },
+    {
+      "case_id": "PRC-04",
+      "category": "price_mismatch",
+      "pdf_file": "pdfs/PRC-04.pdf",
+      "expected_decision": "auto_reject",
+      "expected_discrepancies": [
+        "price_mismatch"
+      ]
+    },
+    {
+      "case_id": "QPH-01",
+      "category": "quantity_or_phantom",
+      "pdf_file": "pdfs/QPH-01.pdf",
+      "expected_decision": "auto_reject",
+      "expected_discrepancies": [
+        "quantity_mismatch"
+      ]
+    },
+    {
+      "case_id": "QPH-02",
+      "category": "quantity_or_phantom",
+      "pdf_file": "pdfs/QPH-02.pdf",
+      "expected_decision": "auto_reject",
+      "expected_discrepancies": [
+        "phantom_item"
+      ]
+    },
+    {
+      "case_id": "QPH-03",
+      "category": "quantity_or_phantom",
+      "pdf_file": "pdfs/QPH-03.pdf",
+      "expected_decision": "auto_reject",
+      "expected_discrepancies": [
+        "phantom_item"
+      ]
+    },
+    {
+      "case_id": "TAX-01",
+      "category": "tax_or_math",
+      "pdf_file": "pdfs/TAX-01.pdf",
+      "expected_decision": "human_review",
+      "expected_discrepancies": [
+        "tax_error"
+      ]
+    },
+    {
+      "case_id": "TAX-02",
+      "category": "tax_or_math",
+      "pdf_file": "pdfs/TAX-02.pdf",
+      "expected_decision": "human_review",
+      "expected_discrepancies": [
+        "tax_error"
+      ]
+    },
+    {
+      "case_id": "TAX-03",
+      "category": "tax_or_math",
+      "pdf_file": "pdfs/TAX-03.pdf",
+      "expected_decision": "human_review",
+      "expected_discrepancies": [
+        "tax_error"
+      ]
+    },
+    {
+      "case_id": "AMB-01",
+      "category": "ambiguous",
+      "pdf_file": "pdfs/AMB-01.pdf",
+      "expected_decision": "human_review",
+      "expected_discrepancies": [
+        "po_not_found"
+      ]
+    },
+    {
+      "case_id": "AMB-02",
+      "category": "ambiguous",
+      "pdf_file": "pdfs/AMB-02.pdf",
+      "expected_decision": "human_review",
+      "expected_discrepancies": [
+        "po_not_found"
+      ]
+    },
+    {
+      "case_id": "DUP-01",
+      "category": "duplicate",
+      "pdf_file": "pdfs/DUP-01.pdf",
+      "expected_decision": "auto_reject",
+      "expected_discrepancies": [
+        "duplicate_invoice"
+      ]
+    },
+    {
+      "case_id": "DUP-02",
+      "category": "duplicate",
+      "pdf_file": "pdfs/DUP-02.pdf",
+      "expected_decision": "auto_reject",
+      "expected_discrepancies": [
+        "duplicate_invoice"
+      ]
+    }
+  ]
+}
