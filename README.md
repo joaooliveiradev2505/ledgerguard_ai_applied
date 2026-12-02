@@ -43,6 +43,25 @@ Unlike generic "chat-with-PDF" wrappers, LedgerGuard AI separates **probabilisti
 
 ---
 
+## Automated Evals Suite (Golden Dataset Benchmark)
+
+LedgerGuard AI ships with an automated **18-PDF Golden Dataset** (`apps/ai-engine/evals/`) covering clean invoices, unit price inflation, phantom items, quantity overruns, tax/arithmetic mismatches, missing POs, and duplicate invoices.
+
+| Metric | Latest Score | CI Gate |
+| :--- | :---: | :---: |
+| **Schema Adherence Rate** | **100.00%** | `>= 99.0%` |
+| **Discrepancy Recall** | **100.00%** | `>= 95.0%` |
+| **False Positive Rate** | **0.00%** | `<= 5.0%` |
+| **Decision Accuracy** | **100.00%** | `>= 95.0%` |
+| **Evidence Grounding (Non-Hallucination)** | **100.00%** | `100.0%` |
+
+Reproduce locally or inspect the full breakdown in [`apps/ai-engine/evals/eval_report.md`](apps/ai-engine/evals/eval_report.md):
+```bash
+cd apps/ai-engine && python evals/run_evals.py
+```
+
+---
+
 ## Repository Structure (Monorepo)
 
 ```text
